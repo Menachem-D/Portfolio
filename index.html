@@ -1,377 +1,153 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
-
-  <title>TaryagNotes | A local-first Torah learning workspace</title>
-
-  <meta
-    name="description"
-    content="TaryagNotes is a local-first desktop workspace built around the 613 mitzvos: cross-referenced sources across Chumash, Shas, Rambam and Tur, a structured Reader with citation autocomplete, source-linked ha'aros with a quote+source convention, daily learning (Daf Yomi, Rambam cycles) that surfaces on its own, and spaced-repetition review — all local, no cloud required."
-  />
-  <meta
-    name="keywords"
-    content="TaryagNotes, Taryag mitzvos, 613 mitzvos, Torah software, Beis Midrash, mitzvah learning, ha'aros, chiddushim, Chumash, Shas, Bavli, Mishneh Torah, Rambam, Arbaah Turim, Tur, Daf Yomi, citation autocomplete, cross-reference, Torah notes, local-first, Avalonia, SQLite, spaced repetition"
-  />
-
-  <meta property="og:title" content="TaryagNotes | A local-first Torah learning workspace" />
-  <meta
-    property="og:description"
-    content="Built around the 613 mitzvos: Today → Learn → Reader → Notes → Review. Local-first, source-linked, no cloud required."
-  />
+  <title>TaryagNotes — A study desk for the 613</title>
+  <meta name="description" content="TaryagNotes is a local-first desktop workspace built around the 613 mitzvos: cross-referenced sources across Chumash, Shas, Rambam and Tur, a structured Reader, and source-linked ha'aros. All local, no cloud." />
+  <meta property="og:title" content="TaryagNotes — A study desk for the 613" />
+  <meta property="og:description" content="Built around the 613 mitzvos. Local-first, source-linked, no cloud required." />
   <meta property="og:type" content="website" />
-  <meta property="og:locale" content="en_US" />
-
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="TaryagNotes | A local-first Torah learning workspace" />
-  <meta
-    name="twitter:description"
-    content="Built around the 613 mitzvos: Today → Learn → Reader → Notes → Review. Local-first, source-linked, no cloud required."
-  />
-
   <link rel="icon" href="assets/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Frank+Ruhl+Libre:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "TaryagNotes",
-    "applicationCategory": "EducationalApplication",
-    "operatingSystem": "Windows, macOS, Linux",
-    "description": "A local-first desktop workspace for learning the 613 mitzvos: a mitzvah browser cross-referenced across Chumash, Shas, Rambam and Tur, a structured reader with citation autocomplete and daily learning integration, and a source-linked notes system with spaced review.",
-    "creator": { "@type": "Person", "name": "Menachem D" }
-  }
-  </script>
 </head>
-
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <nav class="site-nav" aria-label="Primary">
-    <div class="container nav-row">
-      <a class="brand" href="#home" aria-label="TaryagNotes home">
-        <span class="brand-mark" aria-hidden="true">ת</span>
-        <span class="brand-title">TaryagNotes</span>
-        <span class="brand-sub">Local-first Torah workspace</span>
-      </a>
-
-      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNavLinks" aria-label="Toggle navigation">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
-
-      <ul class="nav-links" id="siteNavLinks">
-        <li><a href="#how-it-works">How it works</a></li>
-        <li><a href="#reader">Reader</a></li>
-        <li><a href="#sources">Sources</a></li>
-        <li><a href="#notes">Ha'aros</a></li>
-        <li><a href="#ui-reference">Live UI</a></li>
-        <li><a href="#status">Status</a></li>
-        <li>
-          <a href="https://github.com/Menachem-D" target="_blank" rel="noopener" class="btn btn-ghost">
-            <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.01.44-2.44-.97-2.44-.97-.33-.84-.81-1.06-.81-1.06-.66-.45.05-.44.05-.44.73.05 1.12.75 1.12.75.65 1.11 1.7.79 2.12.6.07-.48.26-.79.46-.98-1.6-.18-3.29-.8-3.29-3.57 0-.79.28-1.43.75-1.94-.08-.18-.33-.92.07-1.92 0 0 .61-.2 2 .74a6.9 6.9 0 0 1 3.64 0c1.39-.94 2-.74 2-.74.4 1 .15 1.74.07 1.92.47.51.75 1.15.75 1.94 0 2.78-1.69 3.39-3.3 3.57.27.23.5.68.5 1.37l-.01 2.03c0 .2.14.44.55.37A8 8 0 0 0 8 0Z"/></svg>
-            GitHub
-          </a>
-        </li>
-      </ul>
-    </div>
+  <nav class="nav" id="nav" aria-label="Primary">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">ת</span>TaryagNotes</a>
+    <ul>
+      <li><a href="#film">The Film</a></li>
+      <li><a href="#craft">Craft</a></li>
+      <li><a href="#interior">Interior</a></li>
+      <li><a href="#status">Status</a></li>
+    </ul>
   </nav>
 
-  <header id="home" class="hero">
-    <div class="container">
-      <p class="eyebrow">613 mitzvos · local-first · .NET + Avalonia desktop</p>
-      <h1 class="hero-title">A quiet study desk for the <span class="accent-word">Taryag</span> — not another notes app.</h1>
-      <p class="hero-lede">
-        TaryagNotes is organized around the 613 mitzvos themselves. Pick a mitzvah, land in the right primary
-        source, write a ha'arah that stays permanently tied to where it came from, and come back tomorrow exactly
-        where you left off — all stored locally, no account or cloud sync required.
-      </p>
+  <!-- ============ THE FILM: a pinned stage scrubbed by the scroll wheel ============ -->
+  <section class="film" id="film" aria-label="TaryagNotes, a short silent film scrubbed by scrolling">
+    <div class="stage" id="stage">
+      <div class="reel" id="reel">
 
-      <div class="hero-actions">
-        <a href="#ui-reference" class="btn btn-accent">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 20h8"/></svg>
-          See the live UI
-        </a>
-        <a href="#how-it-works" class="btn btn-ghost">How it works</a>
+        <!-- Scene 1 — opening title -->
+        <div class="scene" data-from="0" data-to=".12">
+          <p class="film-kicker">A Taryag Production</p>
+          <svg class="tav" viewBox="0 0 200 200" aria-hidden="true">
+            <path class="ink" d="M40 50 H150 Q165 50 165 65 V160 M70 50 V140 Q70 160 50 160" />
+          </svg>
+          <h1 class="film-title">TaryagNotes</h1>
+          <p class="film-sub">A study desk for the six hundred and thirteen.</p>
+        </div>
+
+        <!-- Scene 2 — intertitle -->
+        <div class="scene card" data-from=".11" data-to=".22">
+          <div class="intertitle">
+            <span class="orn">❦</span>
+            <p>In every generation, the learner sits alone<br/>with a sefer, a candle, and a question.</p>
+            <span class="orn">❦</span>
+          </div>
+        </div>
+
+        <!-- Scene 3 — the count -->
+        <div class="scene" data-from=".21" data-to=".34">
+          <p class="film-kicker">Not a notes app. A map of</p>
+          <div class="count"><span id="count">1</span></div>
+          <p class="film-sub">mitzvos — each one keeping its own shelf<br/>across Chumash, Shas, Rambam and Tur.</p>
+          <div class="shelf" id="shelf">
+            <span>חומש</span><span>ש״ס</span><span>רמב״ם</span><span>טור</span>
+          </div>
+        </div>
+
+        <!-- Scene 4 — the book: the cover opens, then one page turns per chapter, all driven by scroll -->
+        <div class="scene" data-from=".33" data-to=".8">
+          <div class="spread">
+            <div class="book" id="book">
+              <div class="page-base left"><div class="endpaper"><span>ת</span></div></div>
+              <div class="page-base right">
+                <div class="pg"><p class="pg-k">Chapter IV</p><p>Everything lives in a local SQLite notebook. No account, no cloud, no feed.</p><p>Daf Yomi and the Rambam cycles arrive on Today by themselves, on the correct date.</p></div>
+              </div>
+              <div class="leaf">
+                <div class="face front cover"><p class="cv-mark">ת</p><p class="cv-title">TaryagNotes</p><p class="cv-sub">The Study Desk</p></div>
+                <div class="face back"><div class="pg title"><span class="num">I</span><h3>The Reader</h3><p class="he">קריאה</p></div></div>
+              </div>
+              <div class="leaf">
+                <div class="face front"><div class="pg"><p class="pg-k">Chapter I</p><p>Bavli opens as daf and amud. Rambam by perek, down to the halacha. Tur by siman.</p><p>Type a citation anywhere and step into that exact place, on a parchment surface built for long hours.</p></div></div>
+                <div class="face back"><div class="pg title"><span class="num">II</span><h3>The Shelf</h3><p class="he">ארון ספרים</p></div></div>
+              </div>
+              <div class="leaf">
+                <div class="face front"><div class="pg"><p class="pg-k">Chapter II</p><p>Every mitzvah resolves its standing across Torah, Shas, Rambam and Shulchan Aruch at once.</p><p>Whatever you open while learning it is kept on that mitzvah&rsquo;s own shelf.</p></div></div>
+                <div class="face back"><div class="pg title"><span class="num">III</span><h3>The Ha&rsquo;aros</h3><p class="he">הערות</p></div></div>
+              </div>
+              <div class="leaf">
+                <div class="face front"><div class="pg"><p class="pg-k">Chapter III</p><p>Write a quoted line, then its source:</p><p class="typed" dir="rtl"><span id="typed"></span><span class="caret"></span></p><p class="src" id="noteSrc">Rambam, Hilchos Tefillin 4:1</p><p>It becomes an attributed quote that never forgets where it came from.</p></div></div>
+                <div class="face back"><div class="pg title"><span class="num">IV</span><h3>The Vault</h3><p class="he">גנזך</p></div></div>
+              </div>
+              <span class="spine" aria-hidden="true"></span>
+            </div>
+            <ol class="chapters" id="chapters">
+              <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>The Reader</b><span>Seforim in their real shape</span></li>
+              <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>The Shelf</b><span>A shelf per mitzvah</span></li>
+              <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>The Ha&rsquo;aros</b><span>Quote, then source</span></li>
+              <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>The Vault</b><span>Local, no cloud</span></li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Scene 6 — the desk -->
+        <div class="scene" data-from=".79" data-to="1.01">
+          <div class="desk" id="desk">
+            <iframe src="mockup/reader.html" title="TaryagNotes Reader" tabindex="-1" loading="lazy"></iframe>
+          </div>
+          <p class="film-caption fin">Local. Quiet. Yours. <em>— Fin.</em></p>
+        </div>
+
       </div>
-
-      <div class="hero-proof">
-        <span class="pill">Mitzvah-by-mitzvah structure</span>
-        <span class="pill">Quote + source note convention</span>
-        <span class="pill">Local SQLite, no cloud</span>
-        <span class="pill">Plain spaced-repetition review</span>
-      </div>
-    </div>
-  </header>
-
-  <section class="band" aria-label="Technology strip">
-    <div class="container band-row">
-      <span class="pill">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-        .NET + Avalonia desktop
-      </span>
-      <span class="pill">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>
-        Local SQLite storage
-      </span>
-      <span class="pill">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15Z"/></svg>
-        Structured reader
-      </span>
-      <span class="pill">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-        Ha'aros notebook
-      </span>
-      <span class="pill">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
-        470+ automated tests
-      </span>
+      <div class="grain" aria-hidden="true"></div>
+      <div class="vignette" aria-hidden="true"></div>
+      <div class="bar top" aria-hidden="true"></div>
+      <div class="bar bottom" aria-hidden="true"><span id="frame">Reel I · 0001</span><span class="hint">Scroll to play</span></div>
+      <div class="progress" aria-hidden="true"><i id="progress"></i></div>
     </div>
   </section>
 
-  <main id="main">
-    <section id="how-it-works" class="section">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">The mental model</p>
-          <h2 class="section-title">One loop, five stops.</h2>
-          <p class="section-sub">
-            Everything in the app funnels through the same cycle. There's no dashboard to configure and no feed to
-            scroll — just a path from "I want to learn this mitzvah" back to "what should I do next."
-          </p>
-        </div>
-
-        <div class="flow">
-          <div class="flow-step"><span class="flow-index">1</span><h3>Today</h3><p>Answers one question: where should I continue? Recent &amp; pinned mitzvos, notes due for review.</p></div>
-          <div class="flow-arrow" aria-hidden="true">→</div>
-          <div class="flow-step"><span class="flow-index">2</span><h3>Learn</h3><p>Browse the 613 mitzvos. Pick one and get routed toward its primary sources.</p></div>
-          <div class="flow-arrow" aria-hidden="true">→</div>
-          <div class="flow-step"><span class="flow-index">3</span><h3>Reader</h3><p>Read the actual sugya — Bavli daf/amud, Rambam perek, Tur siman, Chumash perek/pasuk.</p></div>
-          <div class="flow-arrow" aria-hidden="true">→</div>
-          <div class="flow-step"><span class="flow-index">4</span><h3>Notes</h3><p>Write a ha'arah tied to that exact source, using a plain quote+citation convention.</p></div>
-          <div class="flow-arrow" aria-hidden="true">→</div>
-          <div class="flow-step"><span class="flow-index">5</span><h3>Review</h3><p>A plain spaced-repetition pass over your notes — no streaks, no gamification.</p></div>
-        </div>
-
-        <div class="flow-detail">
-          <div class="flow-detail-row"><strong>Honest routing</strong><span>Mitzvah → source routes are "best-available" hints, not guaranteed exact citations. Sometimes it's the exact segment; sometimes just the right neighborhood — the Reader's own navigation and search take it from there.</span></div>
-          <div class="flow-detail-row"><strong>Shared location</strong><span>Commentaries (Rashi, Tosafos, Ritva, Beis Yosef, and the rest) are reached through the host text's location rather than being separately mapped to every mitzvah.</span></div>
-          <div class="flow-detail-row"><strong>Today isn't just a to-do list</strong><span>Daf Yomi, the Rambam's 1‑ and 3‑perek cycles, and Halacha Yomis all land on Today automatically, on the correct date, alongside whatever mitzvos you've pinned or last touched.</span></div>
-          <div class="flow-detail-row"><strong>One search bar, every source</strong><span>Search reaches across mitzvos, notes, and seforim at once, matches Hebrew spelling variants (כ/ך, מלא/חסר), and is tuned to prioritize named sources over prose hits.</span></div>
-          <div class="flow-detail-row"><strong>No cloud</strong><span>Everything — the mitzvah list, your reading position, your notes — lives in a local SQLite database, with configurable backup timing (after every save, on close, or manual) and conflict-aware merge if you learn from more than one copy.</span></div>
-        </div>
-      </div>
+  <main>
+    <section class="statement" id="craft">
+      <p class="eyebrow">The Craft</p>
+      <h2>Made the way a sefer is made —<br/><em>slowly, and to last.</em></h2>
     </section>
 
-    <section id="reader" class="section section-alt">
-      <div class="container">
-        <div class="feature-split">
-          <div>
-            <p class="eyebrow">Reader</p>
-            <h2 class="section-title">Text the way it's actually learned.</h2>
-            <p class="section-sub">
-              Seforim aren't flattened into one scrollable file — each one keeps its own real structure, so a
-              location you open today is the same location you reopen next month.
-            </p>
-          </div>
-          <ul class="bullets">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><span>Bavli opens as daf/amud pages, the way the Gemara is actually cited.</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><span>Rambam opens by perek, down to the individual halacha.</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><span>Tur opens by siman, not as one giant document.</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><span>Typing a citation anywhere — a note, a search box — autocompletes across Chumash, Bavli, Mishnah, Rambam, and Tur, with a click straight into the Reader at that exact spot.</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><span>Read Aloud with adjustable rate/voice, plus hands-free voice commands for navigation — the Reader isn't only a visual surface.</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><span>The reading pane uses a dedicated warm parchment surface — the one deliberately warm element in an otherwise flat, fatigue-resistant dark UI.</span></li>
-          </ul>
-        </div>
+    <section class="interior" id="interior">
+      <div class="interior-head">
+        <p class="eyebrow">The Interior</p>
+        <h2>Four rooms. One loop.</h2>
       </div>
+      <div class="rooms" role="tablist" aria-label="App screen">
+        <button role="tab" aria-selected="true" data-src="mockup/today.html">Today</button>
+        <button role="tab" aria-selected="false" data-src="mockup/learn.html">Learn</button>
+        <button role="tab" aria-selected="false" data-src="mockup/reader.html">Reader</button>
+        <button role="tab" aria-selected="false" data-src="mockup/shell.html">Shell</button>
+      </div>
+      <div class="vitrine">
+        <iframe id="room" src="mockup/today.html" title="TaryagNotes screen" loading="lazy"></iframe>
+      </div>
+      <p class="fine">Live reconstructions of the real screens. All names and notes are placeholders.</p>
     </section>
 
-    <section id="sources" class="section">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Sources</p>
-          <h2 class="section-title">Every mitzvah keeps its own shelf.</h2>
-          <p class="section-sub">
-            A mitzvah isn't a single citation — it's a cluster of sources across four different works, plus
-            whatever you personally open while you're learning it. Both are tracked automatically, per mitzvah.
-          </p>
-        </div>
-
-        <div class="feature-split">
-          <ul class="bullets">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><span>A source rail resolves each mitzvah's standing across Torah, Shas, Rambam, and Shulchan Aruch at once — not four separate lookups.</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><span>Open any sefer while a mitzvah is active — even one that isn't "officially" mapped to it — and it's added to that mitzvah's own active-books shelf, closable with one click.</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><span>Switch to a different mitzvah and you get a different shelf — the list is scoped, not a single global "recently opened" pile.</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><span>Pin mitzvos, track a lightweight learning-progress stage per mitzvah, and see it all reflected back on Today.</span></li>
-          </ul>
-
-          <div class="quote-demo">
-            <div class="quote-demo-row">
-              <div class="quote-demo-label">Learning Mitzvah #421 — lighting Shabbos candles</div>
-            </div>
-            <div class="quote-demo-arrow">↓ its active shelf, right now</div>
-            <div class="quote-demo-row quote-demo-rendered">
-              <div class="rendered-quote"><p>Tur, Orach Chaim — siman 263</p></div>
-              <div class="rendered-source">Opened 4 minutes ago</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="notes" class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Ha'aros</p>
-          <h2 class="section-title">A note is never just text.</h2>
-          <p class="section-sub">
-            Every note lives at an address — either a specific mitzvah, or a free/inbox slot when it isn't tied to
-            one — and a source citation is never an afterthought.
-          </p>
-        </div>
-
-        <div class="feature-split">
-          <ul class="bullets">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><span>Type a quoted line followed by <code>(source)</code> — it's rewritten into an attributed block quote automatically.</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><span>A real formatting toolbar, not just raw markdown: bold/italic/underline/strikethrough, bullet and numbered lists, checklists, tables, and inline diagrams — with undo/redo like any text editor.</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><span>Lightweight <code>#hashtag</code> tagging, parsed straight out of the text.</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><span>Notes without a mitzvah yet still have a home — a scratch inbox — so writing down a thought never has to wait for the right address.</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><span>A plain spaced-repetition review pass — no streaks, no gamification, one more reason notes stay worth writing.</span></li>
-          </ul>
-
-          <div class="quote-demo">
-            <div class="quote-demo-row">
-              <div class="quote-demo-label">You type</div>
-              <div class="quote-demo-typed">"תפילין צריכין גוף נקי" (Rambam Hilchos Tefillin 4:1)</div>
-            </div>
-            <div class="quote-demo-arrow">↓ rendered automatically</div>
-            <div class="quote-demo-row quote-demo-rendered">
-              <div class="rendered-quote"><p>תפילין צריכין גוף נקי</p></div>
-              <div class="rendered-source">Rambam Hilchos Tefillin 4:1</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="ui-reference" class="section">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Live UI reference</p>
-          <h2 class="section-title">The real layout, placeholder data.</h2>
-          <p class="section-sub">
-            These are live HTML/CSS reconstructions of the actual screens — same palette, same structure — with
-            obviously fake mitzvos and notes standing in for real ones.
-          </p>
-        </div>
-
-        <div class="mockup-tabs" role="tablist" aria-label="UI reference screen">
-          <button class="mockup-tab" role="tab" aria-selected="true" data-target="tab-shell">App shell</button>
-          <button class="mockup-tab" role="tab" aria-selected="false" data-target="tab-today">Today</button>
-          <button class="mockup-tab" role="tab" aria-selected="false" data-target="tab-learn">Learn + Notes</button>
-          <button class="mockup-tab" role="tab" aria-selected="false" data-target="tab-reader">Reader</button>
-        </div>
-
-        <div class="window-frame">
-          <div class="window-titlebar">
-            <span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span>
-            <span id="mockupTitle">TaryagNotes — App shell</span>
-          </div>
-          <div class="mockup-panel is-active" id="tab-shell"><iframe src="mockup/shell.html" title="App shell mockup" loading="lazy"></iframe></div>
-          <div class="mockup-panel" id="tab-today"><iframe src="mockup/today.html" title="Today dashboard mockup" loading="lazy"></iframe></div>
-          <div class="mockup-panel" id="tab-learn"><iframe src="mockup/learn.html" title="Learn and notes mockup" loading="lazy"></iframe></div>
-          <div class="mockup-panel" id="tab-reader"><iframe src="mockup/reader.html" title="Reader mockup" loading="lazy"></iframe></div>
-        </div>
-        <p class="mockup-caption">All names, mitzvos, and notes shown are placeholder data for illustration only.</p>
-      </div>
-    </section>
-
-    <section id="workflow" class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Workflow</p>
-          <h2 class="section-title">See the loop in motion.</h2>
-        </div>
-        <div class="gif-placeholder">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m9 9 5 3-5 3Z" fill="currentColor" stroke="none"/></svg>
-          <p><strong>Workflow GIF coming soon.</strong></p>
-          <p>Today → pick a mitzvah in Learn → open it in the Reader → write a note with the quote+source convention → see it land in Review.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="status" class="section">
-      <div class="container">
-        <div class="status-grid">
-          <div>
-            <p class="eyebrow">Status</p>
-            <h2 class="section-title">Private build. Real use. Active hardening.</h2>
-            <p class="section-sub">
-              TaryagNotes is in active private development and already in daily personal use. Current focus is
-              reliability: source loading, reader performance, notebook sync/merge across copies, and a clean
-              public release path.
-            </p>
-          </div>
-          <div class="panel">
-            <h3>Current focus</h3>
-            <ul class="status-list">
-              <li><span>Reader stability across core seforim</span><strong>In progress</strong></li>
-              <li><span>Mitzvah routing &amp; global search</span><strong>Active</strong></li>
-              <li><span>Local ha'aros, backups &amp; merge</span><strong>Active</strong></li>
-              <li><span>Packaging &amp; public release path</span><strong>Planned</strong></li>
-            </ul>
-            <a href="https://github.com/Menachem-D" class="btn btn-ghost" target="_blank" rel="noopener" style="width:100%; justify-content:center;">
-              <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.01.44-2.44-.97-2.44-.97-.33-.84-.81-1.06-.81-1.06-.66-.45.05-.44.05-.44.73.05 1.12.75 1.12.75.65 1.11 1.7.79 2.12.6.07-.48.26-.79.46-.98-1.6-.18-3.29-.8-3.29-3.57 0-.79.28-1.43.75-1.94-.08-.18-.33-.92.07-1.92 0 0 .61-.2 2 .74a6.9 6.9 0 0 1 3.64 0c1.39-.94 2-.74 2-.74.4 1 .15 1.74.07 1.92.47.51.75 1.15.75 1.94 0 2.78-1.69 3.39-3.3 3.57.27.23.5.68.5 1.37l-.01 2.03c0 .2.14.44.55.37A8 8 0 0 0 8 0Z"/></svg>
-              Follow development
-            </a>
-          </div>
-        </div>
-      </div>
+    <section class="status" id="status">
+      <p class="eyebrow">Availability</p>
+      <h2>In private build.<br/><em>In daily use.</em></h2>
+      <p class="lede">Current work is reliability: source loading, reader performance, notebook merge across copies, and a clean public release.</p>
+      <a class="cta" href="https://github.com/Menachem-D" target="_blank" rel="noopener">Follow development</a>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container footer-row">
-      <small>© <span id="year"></span> TaryagNotes. Built for focused Torah learning.</small>
-      <a href="https://github.com/Menachem-D" class="link-soft" target="_blank" rel="noopener">
-        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.01.44-2.44-.97-2.44-.97-.33-.84-.81-1.06-.81-1.06-.66-.45.05-.44.05-.44.73.05 1.12.75 1.12.75.65 1.11 1.7.79 2.12.6.07-.48.26-.79.46-.98-1.6-.18-3.29-.8-3.29-3.57 0-.79.28-1.43.75-1.94-.08-.18-.33-.92.07-1.92 0 0 .61-.2 2 .74a6.9 6.9 0 0 1 3.64 0c1.39-.94 2-.74 2-.74.4 1 .15 1.74.07 1.92.47.51.75 1.15.75 1.94 0 2.78-1.69 3.39-3.3 3.57.27.23.5.68.5 1.37l-.01 2.03c0 .2.14.44.55.37A8 8 0 0 0 8 0Z"/></svg>
-        Menachem-D
-      </a>
-    </div>
+  <footer class="foot">
+    <span>© <span id="year"></span> TaryagNotes</span>
+    <span>.NET · Avalonia · SQLite</span>
   </footer>
 
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    var navToggle = document.getElementById("navToggle");
-    var navLinks = document.getElementById("siteNavLinks");
-    navToggle.addEventListener("click", function () {
-      var isOpen = navLinks.classList.toggle("is-open");
-      navToggle.setAttribute("aria-expanded", String(isOpen));
-    });
-    navLinks.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        navLinks.classList.remove("is-open");
-        navToggle.setAttribute("aria-expanded", "false");
-      });
-    });
-
-    var tabTitles = { "tab-shell": "TaryagNotes — App shell", "tab-today": "TaryagNotes — Today", "tab-learn": "TaryagNotes — Learn + Notes", "tab-reader": "TaryagNotes — Reader" };
-    var tabs = document.querySelectorAll(".mockup-tab");
-    var panels = document.querySelectorAll(".mockup-panel");
-    var mockupTitle = document.getElementById("mockupTitle");
-    tabs.forEach(function (tab) {
-      tab.addEventListener("click", function () {
-        tabs.forEach(function (t) { t.setAttribute("aria-selected", "false"); });
-        panels.forEach(function (p) { p.classList.remove("is-active"); });
-        tab.setAttribute("aria-selected", "true");
-        var target = document.getElementById(tab.dataset.target);
-        target.classList.add("is-active");
-        mockupTitle.textContent = tabTitles[tab.dataset.target];
-      });
-    });
-  </script>
+  <script src="js/film.js"></script>
 </body>
 </html>
