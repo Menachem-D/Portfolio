@@ -1,48 +1,52 @@
 # TaryagNotes — portfolio site
 
-Source for the public-facing portfolio page for **TaryagNotes**, a local-first desktop workspace for learning the
-613 mitzvos: a mitzvah browser cross-referenced across Chumash, Shas, Rambam, and Tur; a structured reader with
-citation autocomplete and daily learning (Daf Yomi, Rambam cycles) built in; and a source-linked notes system
-(ha'aros) with a plain spaced-repetition review pass. Built with .NET + Avalonia, backed by a local SQLite
-notebook — no account, no cloud sync required.
+Source for the public page for **TaryagNotes**, a Torah study desk for Windows and Android. The app shows
+Chumash, Shas, Rambam, Tur and Shulchan Aruch in their real structure, sets the rishonim beside the Gemara
+words they explain, traces each sugya from the Gemara to the Shulchan Aruch with its machlokes laid out, and
+keeps notes (ha'aros) tied to the exact place they were written on. Built with .NET + Avalonia; the library
+and notes stay on the device, with no account and no cloud.
 
-**Live site:** https://menachem-d.github.io/Portfolio/ *(GitHub Pages, served from this repo)*
+**Live site:** https://menachem-d.github.io/Portfolio/ *(GitHub Pages, served from `main`)*
 
 ## What's in here
 
-This is a static site — plain HTML/CSS, no build step, no framework:
+A static site: plain HTML, CSS and JavaScript, no build step, no framework.
 
 ```
-index.html          the portfolio page itself
-css/style.css        styling — palette and type pulled directly from the app's own design tokens
-mockup/               live HTML/CSS reconstructions of four real app screens, filled with placeholder data
-  shell.html          the app shell — nav rail, toolbar, status bar
-  today.html          the Today dashboard
-  learn.html          the mitzvah browser + notes panel, showing the quote+source note convention
-  reader.html         the Reader screen and its parchment reading surface
-  mockup.css          shared styling for the four mockup screens
-assets/               favicon and resume PDF
+index.html        the page: the scroll film, the feature list, the app screens, status
+css/style.css      all styling (black, ivory and one gold; Cormorant Garamond, Frank Ruhl Libre, Inter)
+js/film.js         the scroll film, plus the reveals and the screen tabs
+mockup/            HTML/CSS reconstructions of four app screens, with placeholder data
+  shell.html, today.html, learn.html, reader.html, mockup.css
+assets/            favicon and resume PDF
 ```
 
-The `mockup/` pages are embedded live in `index.html` via `<iframe>` (not screenshots) so they stay crisp at any
-zoom level and don't require a screenshot tool to keep up to date — if the app's design tokens change, these are
-quick to update by hand since they're just CSS variables, not a raster image.
+## The scroll film
 
-## Adding the workflow GIF
+The top of the page is a pinned stage (`.film`, 900vh tall) that plays like a short silent film. Every frame
+is computed from scroll position alone, so scrolling forward plays it and scrolling back rewinds it.
 
-`index.html` currently has a placeholder card in the "Workflow" section (`#workflow`) instead of a real GIF. To
-add one:
+Each `.scene` carries `data-from` / `data-to`, its share of the film from 0 to 1, and fades in and out at
+the edges of that range. In order:
 
-1. Record: **Today** → pick a mitzvah in **Learn** → open it in the **Reader** → write a note using the
-   `"quote" (source)` convention → show it land in the **Review** queue.
-2. Use a free screen-recorder-to-GIF tool — [ScreenToGif](https://www.screentogif.com/) (Windows) or
-   [ShareX](https://getsharex.com/) both work well and are free.
-3. Aim for roughly 960px wide, keep the file under ~8MB so it renders smoothly on GitHub Pages, and trim dead time
-   at the start/end.
-4. Drop the file at `assets/img/workflow.gif` and replace the placeholder `<div class="gif-placeholder">…</div>`
-   block in `index.html`'s `#workflow` section with an `<img>` pointing at it.
+1. A gold ת draws itself, then the title.
+2. A silent-film title card.
+3. A counter runs 1 → 613, then תורה · ש״ס · רמב״ם · טור · שו״ע.
+4. The book. The cover opens and four leaves turn, one per chapter: Reader, Sugya, Ha'aros, Desk. The
+   scroll range of each turn is in `TURNS` in `js/film.js`, and the typing on the Ha'aros page in `TYPE`.
+   The chapter list beside the book checks each chapter off as its page turns, and clicking one scrolls to it.
+5. The Reader screen rises into view.
+
+To change timing, edit the `data-from` / `data-to` values together with `TURNS` and `TYPE`. To change the
+copy, edit the `.pg` pages in `index.html`. Each leaf's front is the right-hand page of one chapter and its
+back is the title page of the next.
+
+## Copy
+
+Everything the page says about the app should match what the app actually does. Check a claim against the
+app before adding it.
 
 ## Local preview
 
-No build step — just open `index.html` directly in a browser, or serve the folder with any static file server
-(e.g. `npx serve .`) if you want the `<iframe>` mockups to load under `http://` instead of `file://`.
+Open `index.html` directly, or serve the folder (e.g. `npx serve .`) so the mockup `<iframe>`s load over
+`http://`.
