@@ -13,40 +13,24 @@ and notes stay on the device, with no account and no cloud.
 A static site: plain HTML, CSS and JavaScript, no build step, no framework.
 
 ```
-index.html        the page: the scroll film, the feature list, the app screens, status
-css/style.css      all styling (black, ivory and one gold; Cormorant Garamond, Frank Ruhl Libre, Inter)
-js/film.js         the scroll film, plus the reveals and the screen tabs
-mockup/            HTML/CSS reconstructions of four app screens, with placeholder data
-  shell.html, today.html, learn.html, reader.html, mockup.css
-assets/            favicon and resume PDF
+index.html          the page: hero, shelf, numbers, three chapters, the rooms, principle, status
+css/style.css       all styling and motion (scroll-driven animations via animation-timeline)
+js/site.js          reveal fallback, room tabs, screenshot lightbox
+assets/screens/     real screenshots of the app (WebP, 1596x996), no mockups
+assets/             favicon and resume PDF
 ```
 
-## The scroll film
+## Screenshots
 
-The top of the page is a pinned stage (`.film`, 900vh tall) that plays like a short silent film. Every frame
-is computed from scroll position alone, so scrolling forward plays it and scrolling back rewinds it.
-
-Each `.scene` carries `data-from` / `data-to`, its share of the film from 0 to 1, and fades in and out at
-the edges of that range. In order:
-
-1. A gold ת draws itself, then the title.
-2. A silent-film title card.
-3. A counter runs 1 → 613, then תורה · ש״ס · רמב״ם · טור · שו״ע.
-4. The book. The cover opens and four leaves turn, one per chapter: Reader, Sugya, Ha'aros, Desk. The
-   scroll range of each turn is in `TURNS` in `js/film.js`, and the typing on the Ha'aros page in `TYPE`.
-   The chapter list beside the book checks each chapter off as its page turns, and clicking one scrolls to it.
-5. The Reader screen rises into view.
-
-To change timing, edit the `data-from` / `data-to` values together with `TURNS` and `TYPE`. To change the
-copy, edit the `.pg` pages in `index.html`. Each leaf's front is the right-hand page of one chapter and its
-back is the title page of the next.
+Every image is a capture of the running desktop app at 1600x1000. To refresh one, capture the app
+window, crop the 2px border, and save it as WebP over the same name in `assets/screens/`.
 
 ## Copy
 
 Everything the page says about the app should match what the app actually does. Check a claim against the
-app before adding it.
+app before adding it. Counts (613 mitzvos, 2,611 sugyos, 172 klalim) come from
+`TaryagNotes.ReferenceData/Sugyos/sugyos.json`.
 
 ## Local preview
 
-Open `index.html` directly, or serve the folder (e.g. `npx serve .`) so the mockup `<iframe>`s load over
-`http://`.
+Open `index.html` directly, or serve the folder (e.g. `npx serve .`).
