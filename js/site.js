@@ -50,3 +50,25 @@ document.querySelectorAll(".pillar").forEach((p) => p.addEventListener("pointerm
   p.style.setProperty("--mx", `${e.clientX - r.left}px`);
   p.style.setProperty("--my", `${e.clientY - r.top}px`);
 }));
+
+// Hero laptop: the lid opens as the page scrolls; the screen lights once it is up.
+(() => {
+  const laptop = document.querySelector('.laptop');
+  if (!laptop || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const lid = laptop.querySelector('.lid');
+  const deck = laptop.querySelector('.deck');
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const vh = innerHeight;
+    const y = deck.getBoundingClientRect().top;
+    // closed while the hinge sits at the bottom of the screen, fully open by 40% from the top
+    const p = Math.min(1, Math.max(0, (vh * 0.98 - y) / (vh * 0.58)));
+    const eased = 1 - Math.pow(1 - p, 3);
+    lid.style.setProperty('--p', eased.toFixed(3));
+    laptop.classList.toggle('lit', p > 0.85);
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', update);
+  update();
+})();
