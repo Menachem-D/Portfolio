@@ -126,8 +126,7 @@ img{ display: block; max-width: 100%; height: auto; }
 .hero .lede{ margin-inline: auto; }
 
 .hero-stage{ width: min(1240px, 100%); margin-top: clamp(56px, 9vh, 96px); perspective: 1800px; }
-.device{ margin: 0; transform-origin: 50% 0; }
-.device-frame, .vitrine-frame{
+.vitrine-frame{
   --angle: 0deg;
   position: relative; border-radius: 18px; padding: 1.5px; cursor: zoom-in;
   background: conic-gradient(from var(--angle), rgba(201,169,97,.08), rgba(241,215,150,.9) 12%, rgba(201,169,97,.08) 28%, rgba(201,169,97,.08) 60%, rgba(241,215,150,.6) 72%, rgba(201,169,97,.08) 85%);
@@ -135,22 +134,9 @@ img{ display: block; max-width: 100%; height: auto; }
   box-shadow: 0 80px 140px -50px rgba(0,0,0,.95), 0 0 120px -30px rgba(201,169,97,.28);
 }
 @keyframes orbit{ to{ --angle: 360deg; } }
-.device-frame img, .vitrine-frame img{ border-radius: 17px; width: 100%; }
-.device-frame::after{
-  content: ""; position: absolute; inset: 1.5px; border-radius: 17px; pointer-events: none;
-  background: linear-gradient(115deg, rgba(255,255,255,.14), transparent 30%);
-  mix-blend-mode: soft-light;
-}
-.device figcaption, .shot figcaption, .vitrine figcaption{
+.vitrine-frame img{ border-radius: 17px; width: 100%; }
+.shot figcaption, .vitrine figcaption{
   margin-top: 18px; font-size: 12px; letter-spacing: .08em; color: var(--ivory-dim);
-}
-.device figcaption{ text-align: center; }
-@supports (animation-timeline: view()){
-  .tilt{ animation: untilt linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
-}
-@keyframes untilt{
-  from{ transform: rotateX(28deg) scale(.88) translateY(40px); opacity: .25; filter: blur(2px); }
-  to{ transform: none; opacity: 1; filter: none; }
 }
 
 /* ---------- hero laptop ---------- */
